@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keroles Universe</title>
+<meta name="claude:search" content="A colorful, animated birthday website for Keroles with a password entrance, chapters, one hundred reasons, open-when envelopes, a quiz, a letter and a final surprise.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09040a;--wine:#4a0d22;--red:#a8324a;--silver:#c9c5cf;--ink:#f6eef0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,var(--wine),var(--bg) 60%) fixed var(--bg);color:var(--ink);font:400 16px/1.7 Inter,system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+[hidden]{display:none!important}
+section{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px}
+.rv{opacity:0;transform:translateY(30px);transition:1s}.rv.in{opacity:1;transform:none}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.8rem,12vw,5.5rem);margin:.2em 0;text-shadow:0 0 40px var(--red)}
+h2{font-size:2.5rem;margin:.2em 0 .7em}
+.serif{font-size:1.45rem;line-height:1.55}
+small{letter-spacing:.3em;color:var(--silver);text-transform:uppercase}
+p{max-width:560px}
+button,input{font:inherit;color:var(--ink);background:#ffffff0d;border:1px solid #c9c5cf55;border-radius:99px;padding:12px 22px;margin:5px;transition:.3s;backdrop-filter:blur(8px)}
+button{cursor:pointer}button:hover{box-shadow:0 0 24px var(--red)}
+:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+input{text-align:center}
+.glass{width:min(100%,540px);background:#ffffff0a;border:1px solid #c9c5cf33;border-radius:20px;padding:26px;margin:8px}
+button.glass{display:block}
+.in-anim{animation:up .6s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+progress{width:100%;height:3px;accent-color:var(--red)}
+#lock .serif{animation:up 2s}
+#count{font-size:8rem}
+#end{position:fixed;inset:0;z-index:4;background:var(--bg);overflow:auto;animation:up 2s}
+.tools{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6}
+.tools button{font-size:12px;padding:6px 12px;background:#09040acc}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+body{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;background:#1a0840}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 25% 30%,#ff2e9a 0,transparent 30%),radial-gradient(circle at 75% 35%,#00c2ff 0,transparent 28%),radial-gradient(circle at 40% 75%,#8b3dff 0,transparent 32%),radial-gradient(circle at 80% 80%,#ff8a1f 0,transparent 25%);opacity:.7;animation:blob 14s ease-in-out infinite alternate}
+@keyframes blob{to{transform:rotate(25deg) scale(1.15)}}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:800;text-shadow:3px 3px 0 #ff2e9a}
+h1{font-size:clamp(2rem,9vw,4.5rem)}h2{font-size:1.8rem}
+.serif{font-family:"Space Grotesk",sans-serif;font-size:1.25rem}
+#count{font-family:Unbounded,sans-serif;font-size:clamp(3rem,15vw,8rem)}
+small{color:#d8ff3e}
+.glass{background:#14062fb3;border:2px solid #fff;box-shadow:6px 6px 0 #ff2e9a}
+.glass:nth-of-type(even){box-shadow:6px 6px 0 #d8ff3e;transform:rotate(1deg)}
+button{border:2px solid #fff;font-weight:700}
+button:not(.glass){background:#d8ff3e;color:#1a0840}
+#end{background:linear-gradient(160deg,#3a0ca3,#c9186b,#e8590c)}
+.tools button{font-size:12px}
+
+body{background:#07030f}
+body::before{inset:-50%;opacity:1;background:conic-gradient(from 0deg,#07030f,#4b0a52,#0b1a5e,#07030f,#6e0633,#2a0a6b,#07030f);filter:saturate(1.3);animation:spin 24s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff30 1px,transparent 2px) 0 0/28px 28px,radial-gradient(ellipse at center,transparent 35%,#07030fcc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+section>small,section>p,section>h2{position:relative}
+section>small{background:#12002e;padding:4px 14px;border-radius:99px}
+.glass{background:#12002ee6}
+.tape{overflow:hidden;white-space:nowrap;background:#d8ff3e;color:#12002e;font:800 1rem Unbounded,sans-serif;padding:10px 0;transform:rotate(-2deg) scale(1.03);margin-top:20px}
+.tape div{display:inline-block;animation:run 30s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+
+body::before{background:radial-gradient(ellipse 35% 55% at 30% 25%,#e0003c,transparent 70%),radial-gradient(ellipse 30% 50% at 75% 60%,#5a00ff,transparent 70%),radial-gradient(ellipse 45% 25% at 50% 85%,#ff5a00aa,transparent 70%),#050006;filter:saturate(1.4);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{from{transform:rotate(-12deg) scale(1)}to{transform:rotate(14deg) scale(1.2)}}
+body::after{background:repeating-linear-gradient(105deg,transparent 0 90px,#ffffff0a 130px,transparent 180px),radial-gradient(ellipse at center,transparent 30%,#000 100%)}
+.bars{position:fixed;left:0;right:0;height:22px;background:#000;z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="bars" style="top:0;height:calc(22px + env(safe-area-inset-top,0px))"></div><div class="bars" style="bottom:0;height:calc(14px + env(safe-area-inset-bottom,0px))"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<section id="lock">
+  <p class="serif">“Some things are too special to be seen by everyone.”</p>
+  <p>Welcome to your own little universe, Abo El Awlad.</p>
+  <input id="pw" type="password" inputmode="numeric" placeholder="Password" aria-label="Password">
+  <button id="enter">Enter</button>
+  <p id="err" role="status"></p>
+</section>
+<section id="intro" hidden><div id="count" class="serif" aria-live="polite"></div></section>
+<main id="main" hidden>
+<div class="tape" aria-hidden="true"><div>HAPPY BIRTHDAY KEROLES ✦ MAIN CHARACTER ENERGY ✦ ABO EL AWLAD ✦ HAPPY BIRTHDAY KEROLES ✦ MAIN CHARACTER ENERGY ✦ ABO EL AWLAD ✦ HAPPY BIRTHDAY KEROLES ✦ MAIN CHARACTER ENERGY ✦ ABO EL AWLAD ✦ HAPPY BIRTHDAY KEROLES ✦ MAIN CHARACTER ENERGY ✦ ABO EL AWLAD ✦ </div></div>
+<section>
+  <h1>Happy Birthday, Keroles.</h1>
+  <p class="serif">This little universe exists for one reason: YOU.</p>
+  <button data-to="c2">Scroll ↓</button>
+</section>
+<section id="c2" class="rv"><h2>Three facts about you</h2>
+  <div id="facts" style="display:contents"></div>
+</section>
+<section class="rv"><h2>100 things I love about you</h2>
+  <div class="glass"><p id="reason" class="serif" style="min-height:5em" aria-live="polite"></p><small id="num"></small><progress id="bar" max="100"></progress></div>
+  <div><button id="prev">Previous</button><button id="rand">Random</button><button id="next">Next</button></div>
+  <p id="done" class="serif" hidden>All 100, and I still haven’t run out. ❤️</p>
+</section>
+<section class="rv"><h2>Light up your sky</h2>
+  <p>Tap every star</p>
+  <div id="sky" style="max-width:420px"></div>
+  <p id="skyline" class="serif" role="status"></p>
+</section>
+<section class="rv"><h2>Catch my heart</h2>
+  <p id="catches" role="status">Tap the heart 5 times</p>
+  <div style="position:relative;width:min(100%,420px);height:280px"><button id="heart" aria-label="Catch the heart" style="position:absolute;left:40%;top:40%;font-size:2rem">💖</button></div>
+</section>
+<section class="rv"><h2>The letter</h2>
+  <div class="glass serif" style="text-align:left">
+    <p>Keroles,</p>
+    <p>I honestly don’t think words will ever be enough to explain what your place in my life means to me.</p>
+    <p>We’ve known each other since 2023, and there are countless moments I could never possibly count. But one thing I know for sure is that from the moment we got closer, you became my man.</p>
+    <p>What I appreciate most about you isn’t a list of things you do. It’s simply YOU. Keroles. Your existence. The person you are.</p>
+    <p>No matter what happens, you will always be the one.</p>
+    <p>With you, I keep unlocking parts of myself I never knew existed. You make me see a whole new world, and somehow I keep discovering new sides of life and of myself.</p>
+    <p>I hope you never underestimate how much your existence means to me.</p>
+    <p>Happy birthday. I hope life gives you every beautiful thing you deserve.</p>
+  </div>
+</section>
+<section class="rv"><h2>The final surprise</h2><button id="last">One last thing...</button></section>
+</main>
+<div id="end" hidden><section>
+  <p class="serif">If I could choose one thing to keep from all the unexpected things life gave me, I’d choose the chance to know you, to get closer to you, and to discover this whole new world with you.</p>
+  <p class="serif">Happy birthday, my man.</p>
+  <p class="serif">Always, in all our things.</p>
+  <h2>To Keroles. To today. To everything still waiting for you.</h2>
+  <button id="back">Back to our universe</button>
+</section></div>
+<div class="tools" id="tools" hidden><button id="music">Music: off</button><button id="sfx">Sounds: off</button><input id="file" type="file" accept="audio/*" hidden></div>
+<script>
+// CUSTOMISE: an optional song as a data: URI
+const AUDIO_SRC = "";
+const $=q=>document.querySelector(q);
+
+// particles
+const cv=$("#fx"),g=cv.getContext("2d");let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);
+const star=()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6,v:-.15-Math.random()*.2,c:"#ffffff",life:1e9});
+for(let i=0;i<70;i++)P.push(star());
+function burst(){for(let i=0;i<150;i++)P.push({x:innerWidth/2,y:innerHeight/2,r:1+Math.random()*3,dx:(Math.random()-.5)*9,v:(Math.random()-.7)*9,c:["#ff2e9a","#d8ff3e","#00c2ff"][i%3],life:130})}
+(function draw(){
+  g.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.life-->0);
+  for(const p of P){p.x+=p.dx||0;p.y+=p.v;if(p.dx!==undefined)p.v+=.08;else if(p.y<0)p.y=cv.height;g.fillStyle=p.c;g.shadowBlur=8;g.shadowColor=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+  requestAnimationFrame(draw);
+})();
+
+// sound
+let ac,sound=false;
+addEventListener("click",e=>{if(!sound||!e.target.closest("button"))return;ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=660;v.gain.setValueAtTime(.05,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.2);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)});
+$("#sfx").onclick=e=>{sound=!sound;e.target.textContent="Sounds: "+(sound?"on":"off")};
+const au=new Audio(AUDIO_SRC||undefined);au.loop=true;
+function toggle(){if(au.paused)au.play().then(()=>$("#music").textContent="Music: on").catch(()=>$("#music").textContent="Couldn’t play that file");else{au.pause();$("#music").textContent="Music: off"}}
+$("#music").onclick=()=>au.getAttribute("src")&&au.getAttribute("src")!=="undefined"?toggle():$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];if(f){au.src=URL.createObjectURL(f);toggle()}};
+
+// entrance
+function enter(){
+  if(!["1812","18/12"].includes($("#pw").value.trim())){$("#err").textContent="Not quite. Think of your special date.";return}
+  $("#lock").hidden=true;$("#intro").hidden=false;
+  const steps=["3","2","1","Keroles"];let i=0;
+  (function tick(){
+    if(i<steps.length){const c=$("#count");c.textContent=steps[i++];c.classList.remove("in-anim");c.offsetWidth;c.classList.add("in-anim");setTimeout(tick,900)}
+    else{$("#intro").hidden=true;$("#main").hidden=false;$("#tools").hidden=false;scrollTo(0,0);burst()}
+  })();
+}
+$("#enter").onclick=enter;
+$("#pw").onkeydown=e=>{if(e.key==="Enter")enter()};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(s=>io.observe(s));
+document.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>$("#"+b.dataset.to).scrollIntoView());
+function card(box,front,back){
+  const b=document.createElement("button");b.className="glass serif";b.textContent=front;
+  let open=false;
+  b.onclick=()=>{open=!open;b.textContent=open?back:front;b.classList.remove("in-anim");b.offsetWidth;b.classList.add("in-anim")};
+  $(box).append(b);
+}
+["Fact one ✦","Fact two ✦","The most important one ✦"].forEach(f=>card("#facts",f,"you love me."));
+// 100 reasons
+const R=`that you're simply Keroles|your existence|the way you make my world feel different|how special your presence is to me|that you became my person|how much you mean to me|your ability to make ordinary moments memorable|the comfort I find in your presence|that I can be myself around you|the way you became part of my everyday thoughts|your personality|your individuality|the little things that make you YOU|how our inside jokes belong only to us|our little world|that there are memories I could never count|how naturally you became important to me|that I have someone like you in my life|the way you make me discover new sides of myself|how you open up a whole new world for me|your presence even when we have nothing to say|that you don't have to be perfect to be special|your way of seeing things|the person you are|that you're one of one|your sense of humor|the little details about you|the way you make memories feel timeless|how much our closeness means to me|that I can share parts of my world with you|the way you became my man|your unique energy|how you make me curious about life|the feeling of discovering something new with you|your kindness|your heart|your smile|your laugh|the way you make an impression without even trying|that you're someone I genuinely appreciate|the memories we haven't even made yet|how every little thing can become an inside joke|your presence in my life|the way you make certain days unforgettable|how much I can learn from knowing you|your individuality and everything that comes with it|the fact that you're not replaceable|how you make me see things differently|that there is always something new to discover about you|the way you became part of my story|that I can appreciate you without needing a reason|your little habits|the way you express yourself|your confidence|your imperfections too|that you are your own person|how much your existence means to me|our conversations|the memories behind our little phrases|the way you patiently help me when I need it|that even your random moods are part of your charm|your music taste and the little soundtrack of your life|that I know these little details about you|the way you make me feel connected to another world|how you make life feel less ordinary|that there are things only we understand|the story behind every little memory|how you became someone I never want to take for granted|your ability to be memorable|how you make me want to share more of myself|that I can keep discovering myself around you|the way you make me feel understood|your presence, even from a distance|that you have your own place in my heart|the things that make you different|the fact that knowing you changed parts of my world|that I get to celebrate you|the person you're becoming|your dreams and everything you're working towards|how much potential you have|your ability to make an ordinary day special|the little moments that turn into lifelong memories|how our connection has its own language|that you are someone worth celebrating|the way you make me feel grateful for 2023|how much meaning can exist in the smallest things|that you are part of a world I never want to forget|how you make me feel excited about new experiences|that I can be completely genuine with you|that you deserve all the beautiful things life has to offer|your ability to make a difference just by being yourself|how much I value having you around|that you are still you, and that's more than enough|that no matter what happens, you will always be the one|the new parts of myself I unlock with you|the new world I get to see through you|that I get to know you beyond the obvious|every little thing that makes you Keroles`.split("|").map(s=>"I love "+s+".");
+R.push("I love that today the whole universe gets to be about you.","Most of all, I love YOU. Not for a reason. Just because you're you.");
+let n=0;
+function reason(i){
+  n=(i+100)%100;const el=$("#reason");el.textContent=R[n];el.classList.remove("in-anim");el.offsetWidth;el.classList.add("in-anim");
+  $("#num").textContent=String(n+1).padStart(2,"0")+"/100";$("#bar").value=n+1;
+  $("#done").hidden=n!==99;
+}
+reason(0);
+$("#prev").onclick=()=>reason(n-1);
+$("#next").onclick=()=>{reason(n+1);if(n===99)burst()};
+$("#rand").onclick=()=>{reason((n+1+Math.floor(Math.random()*99))%100);if(n===99)burst()};
+
+const words=["You","are","the","one,","my","man."];let lit=0;
+words.forEach(()=>{const b=document.createElement("button");b.textContent="☆";b.setAttribute("aria-label","Light a star");b.onclick=()=>{b.textContent="★";b.disabled=true;$("#skyline").textContent=words.slice(0,++lit).join(" ");if(lit===words.length)burst()};$("#sky").append(b)});
+$("#last").onclick=()=>{$("#end").hidden=false;burst();setTimeout(burst,1500);setTimeout(burst,3000)};
+$("#back").onclick=()=>$("#end").hidden=true;
+</script>
+</body>
+</html>
